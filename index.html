@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div>
+                <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+                <h1>Student Record Explorer</h1>
+                <p class="subtitle">Manage and explore student academic records.</p>
+            </div>
+
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                JavaScript Project
+            </div>
+        </header>
+
+        <main>
+
+            <!-- Dashboard -->
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h2>Dashboard</h2>
+                    <p class="section-description">
+                        A quick overview of your student records.
+                    </p>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p class="stat-label">Total Records</p>
+                    <h2 id="totalStudents">0</h2>
+                    <p class="stat-note">Student-subject entries</p>
+                </div>
+
+                <div class="stat-card">
+                    <p class="stat-label">Average Mark</p>
+                    <h2 id="averageMark">0</h2>
+                    <p class="stat-note">Across all records</p>
+                </div>
+
+                <div class="stat-card">
+                    <p class="stat-label">Highest Mark</p>
+                    <h2 id="highestMark">0</h2>
+                    <p class="stat-note">Best recorded mark</p>
+                </div>
+
+            </section>
+
+            <!-- Add Record -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">NEW ENTRY</p>
+                        <h2>Add Student Record</h2>
+                        <p class="section-description">
+                            Enter one student, one subject and one mark.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input
+                                type="text"
+                                id="studentName"
+                                placeholder="Enter student name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input
+                                type="text"
+                                id="subject"
+                                placeholder="Enter subject"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mark">Mark</label>
+                            <input
+                                type="number"
+                                id="mark"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">
+                            + Add Record
+                        </button>
+                    </div>
+
+                    <p id="formMessage" class="message"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Subject Analytics -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">PERFORMANCE</p>
+                        <h2>Subject-wise Analytics</h2>
+                        <p class="section-description">
+                            Compare average and highest marks for each subject.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Records</th>
+                                <th>Average</th>
+                                <th>Highest</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="analyticsTable"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Student Records -->
+            <section class="panel">
+
+                <div class="records-heading">
+                    <div>
+                        <p class="eyebrow">STUDENT RECORDS</p>
+                        <h2>All Records</h2>
+                        <p class="section-description">
+                            Search, view and manage student records.
+                        </p>
+                    </div>
+
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search student or subject..."
+                        >
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student Name</th>
+                                <th>Subject</th>
+                                <th>Mark</th>
+                                <th>Grade</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+
+                <p id="recordCount" class="record-count"></p>
+
+            </section>
+
+            <!-- File Handling -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">FILE MANAGEMENT</p>
+                        <h2>Import & Export</h2>
+                        <p class="section-description">
+                            Save your records as JSON or import an existing file.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="file-actions">
+
+                    <button id="exportBtn" class="primary-btn" type="button">
+                        Export JSON
+                    </button>
+
+                    <label for="importFile" class="secondary-btn">
+                        Import JSON
+                    </label>
+
+                    <input
+                        type="file"
+                        id="importFile"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                    <button id="resetBtn" class="danger-btn" type="button">
+                        Reset Sample Data
+                    </button>
+
+                </div>
+
+                <p id="fileMessage" class="message"></p>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Student Record Explorer | JavaScript Practical Project</p>
+            <p>Developed by Dhivakar M</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
