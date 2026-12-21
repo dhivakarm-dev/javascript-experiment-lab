@@ -9,9 +9,7 @@ This project demonstrates JavaScript functions, arrays, strings, objects and fil
 
 Open the application:
 
-https://YOUR-USERNAME.github.io/YOUR-REPOSITORY-NAME/
-
-Replace the URL above with your actual GitHub Pages URL after deployment.
+https://dhivakarm-dev.github.io/javascript-experiment-lab/
 
 ## Features
 
